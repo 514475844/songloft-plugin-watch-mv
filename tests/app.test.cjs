@@ -166,7 +166,7 @@ test('scanLibrary 读曲库并过滤出视频，路径正确', async () => {
   const songs = [{ id: 1, title: 'A', is_video: true }, { id: 2, title: 'B' }];
   const { api, state } = setup({ songs });
   const videos = await api.scanLibrary();
-  assert.equal(state.apiGetPath, '/api/v1/songs?limit=5000');
+  assert.equal(state.apiGetPath, '/api/songs');
   assert.equal(JSON.stringify(videos.map((s) => s.id)), JSON.stringify([1]));
 });
 
@@ -186,7 +186,7 @@ test('saveLast/loadLast 记忆手工填写的歌名歌手', () => {
 // ---- 发布前静态检查 ----
 test('plugin.json 权限最小化、版本与下载地址一致', () => {
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'plugin.json'), 'utf8'));
-  assert.deepEqual(m.permissions, ['storage']);
+  assert.deepEqual(m.permissions, ['storage', 'songs.read']);
   assert.match(m.version, /^\d{4}\.\d{2}\.\d{2}\.\d+$/);
   assert.ok(m.download_url.includes(m.version));
   assert.equal(m.entryPath, 'watch-mv');

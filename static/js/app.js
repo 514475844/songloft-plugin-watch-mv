@@ -266,7 +266,7 @@
       renderLocalVideos([]);
       return Promise.resolve([]);
     }
-    return p.apiGet('/api/v1/songs?limit=5000').then(function (d) {
+    return p.apiGet('/api/songs').then(function (d) {
       var songs = (d && (d.songs || d.data)) || [];
       renderLocalVideos(songs);
       return videoSongs(songs);
