@@ -1,0 +1,17 @@
+{
+  "name": "songloft-plugin-watch-mv",
+  "version": "2026.12.08.1",
+  "description": "观看 MV：曲库视频全屏播放 + 外网搜索兜底，自动跟随当前歌曲",
+  "private": true,
+  "scripts": {
+    "build": "node build-local.mjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "jszip": "^3.10.1"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}

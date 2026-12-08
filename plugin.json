@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/songloft-org/plugin-toolchain/main/schemas/plugin.schema.json",
   "name": "观看 MV",
-  "version": "0.1.0",
-  "description": "一键在哔哩哔哩 / 优酷 / 腾讯视频 / 爱奇艺 / 芒果TV 搜索当前歌曲的 MV，支持新标签页跳转与实验性内嵌面板。",
+  "version": "2026.12.08.1",
+  "description": "曲库视频一键全屏播放，自动跟随当前歌曲；曲库没有画面时按歌名到主流视频站搜索。",
   "author": "514475844",
   "homepage": "https://github.com/514475844/songloft-plugin-watch-mv",
   "license": "Apache-2.0",
@@ -13,26 +13,13 @@
   "renderEngine": "webview",
   "staticHash": false,
   "permissions": [
-    "storage",
-    "persistent-storage",
-    "songs.read",
-    "songs.write",
-    "playlists.read",
-    "playlists.write",
-    "fs",
-    "fs:music",
-    "fs:external",
-    "inter-plugin",
-    "command",
-    "jsenv",
-    "net",
-    "websocket"
+    "storage"
   ],
   "publicPaths": [
     "static/"
   ],
-  "updateUrl": "https://raw.githubusercontent.com/514475844/songloft-plugin-watch-mv/main/plugin.json",
-  "download_url": "https://github.com/514475844/songloft-plugin-watch-mv/releases/download/v0.1.0/watch-mv.jsplugin.zip",
-  "entryHash": "020416ef1555fdaa1dd76925fa8d496e4026537020033e9b18e9c50d7e7306ca",
-  "zipHash": "8f37def9a749348482b6c56fc159af940e16bf354a641cd15ce48f3b82d551db"
+  "updateUrl": "https://raw.githubusercontent.com/songloft-plugin-watch-mv/main/plugin.json",
+  "download_url": "https://github.com/514475844/songloft-plugin-watch-mv/releases/download/v2026.12.08.1/watch-mv.jsplugin.zip",
+  "entryHash": "a7d72fe4ebe3d28374dedea9f2e1f0a4544dec0c8aa61ae342a6bc6f0e73395b",
+  "zipHash": "9b2343bd74ecdac3f23754836addbf40e9799983cca8f6dfd004a55354144224"
 }

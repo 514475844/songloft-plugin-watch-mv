@@ -1,0 +1,53 @@
+:root {
+  --bg: #f6f4f1; --card: #fff; --tx: #2b2b2b; --sub: #888; --line: #e8e4df;
+  --pri: #e8848a; --pri-soft: #fdeef0; --ok: #3aa76d; --warn: #d98a2b; --info: #6a8fd0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181d; --card: #22252b; --tx: #e6e6e6; --sub: #9a9a9a; --line: #343840;
+    --pri: #ef9298; --pri-soft: #3a2a2e; --ok: #4fc08a; --warn: #e5a24d; --info: #82a6e6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px 18px 40px; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--tx); font-size: 14px; line-height: 1.6; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px;
+  background: var(--pri); color: #fff; font-size: 15px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: .5px; }
+.status { display: flex; align-items: center; gap: 7px; color: var(--sub); font-size: 12.5px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--info); flex: none; }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.info { background: var(--info); }
+main { max-width: 840px; margin: 0 auto; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+.card-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.sub { color: var(--sub); font-size: 12.5px; font-weight: 400; }
+.loading, .empty { color: var(--sub); font-size: 13px; padding: 10px 0; }
+.song-title { font-size: 18px; font-weight: 600; margin-bottom: 2px; word-break: break-word; }
+.song-title.muted { color: var(--sub); font-weight: 500; }
+.song-artist { color: var(--sub); font-size: 13px; margin-bottom: 12px; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; margin-right: 8px;
+  background: var(--bg); color: var(--sub); border: 1px solid var(--line); }
+.badge.video { background: var(--pri-soft); color: var(--pri); border-color: transparent; }
+.hint { color: var(--sub); font-size: 12.5px; margin-left: 8px; }
+button { font-family: inherit; font-size: 13.5px; border-radius: 10px; padding: 9px 16px; cursor: pointer; transition: .15s; }
+button.primary { border: 0; background: var(--pri); color: #fff; font-weight: 600; margin-top: 12px; }
+button.primary:hover { filter: brightness(1.06); }
+button.ghost { border: 1px solid var(--line); background: transparent; color: var(--tx); }
+button.ghost:hover { border-color: var(--pri); color: var(--pri); }
+.actions { margin-bottom: 10px; }
+.fields { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+input[type=text] { flex: 1 1 180px; min-width: 0; background: var(--bg); color: var(--tx); border: 1px solid var(--line);
+  border-radius: 9px; padding: 9px 11px; font-family: inherit; font-size: 13.5px; }
+input[type=text]:focus { outline: none; border-color: var(--pri); }
+.site-btns { display: flex; flex-wrap: wrap; gap: 9px; }
+button.site { border: 1px solid var(--line); background: var(--bg); color: var(--tx); }
+button.site:hover { border-color: var(--pri); color: var(--pri); }
+.site-boxes { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+.site-boxes label { cursor: pointer; color: var(--sub); font-size: 13px; }
+.site-boxes input { accent-color: var(--pri); }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; max-height: 320px; overflow: auto; }
+button.item, .item { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border: 1px solid var(--line); background: var(--bg); color: var(--tx); padding: 9px 12px; border-radius: 9px; font-size: 13px; }
+button.item:hover { border-color: var(--pri); color: var(--pri); }
+.item.disabled { color: var(--sub); opacity: .7; }
+.note { margin-top: 12px; color: var(--warn); font-size: 12.5px; }
