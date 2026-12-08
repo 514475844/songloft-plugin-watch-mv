@@ -79,9 +79,15 @@
   function openExternal(url) {
     var p = bridge();
     if (p && p.host && typeof p.host.openExternalUrl === 'function') {
-      return p.host.openExternalUrl(url).catch(function () {
+      function fallback() {
         if (typeof window !== 'undefined') window.open(url, '_blank');
-      });
+      }
+      try {
+        return Promise.resolve(p.host.openExternalUrl(url)).catch(fallback);
+      } catch (e) {
+        fallback();
+        return Promise.resolve();
+      }
     }
     if (typeof window !== 'undefined') window.open(url, '_blank');
     return Promise.resolve();
@@ -134,7 +140,8 @@
       var raw = localStorage.getItem(CFG_KEY);
       var c = raw ? JSON.parse(raw) : {};
       return {
-        sites: Array.isArray(c.sites) && c.sites.length ? c.sites.filter(function (k) { return !!SITES[k]; }) : DEFAULT_SITES.slice(),
+        // 显式保存的空数组代表用户取消全部站点，不能再回退默认
+        sites: Array.isArray(c.sites) ? c.sites.filter(function (k) { return !!SITES[k]; }) : DEFAULT_SITES.slice(),
         remember: c.remember !== false
       };
     } catch (e) {

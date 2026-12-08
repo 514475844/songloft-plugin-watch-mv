@@ -197,3 +197,39 @@ test('index.html 引用 app.js 与 style.css，打包脚本可改写', () => {
   assert.match(html, /<script src="js\/app\.js"><\/script>/);
   assert.match(html, /href="static\/css\/style\.css"/);
 });
+
+test('外链接口拒绝或同步抛错时降级新标签页', async () => {
+  const vm = require('node:vm');
+  const fs2 = require('node:fs');
+  const code = fs2.readFileSync(path.join(__dirname, '..', 'static', 'js', 'app.js'), 'utf8');
+  for (const impl of [() => Promise.reject(new Error('blocked')), () => { throw new Error('host bug'); }]) {
+    const popup = [];
+    const sandbox = {
+      console, setTimeout, clearTimeout, Promise, Error, String, Number, Array, Object, JSON, Date, Boolean,
+      encodeURIComponent, localStorage: { getItem: () => null, setItem() {} },
+      document: { readyState: 'loading', addEventListener() {}, getElementById: () => null, querySelectorAll: () => [] },
+      open: (u) => popup.push(u),
+    };
+    sandbox.window = sandbox; sandbox.globalThis = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(code, sandbox);
+    sandbox.SongloftPlugin = { host: { getInfo: () => Promise.resolve({ capabilities: [] }), openExternalUrl: impl } };
+    await sandbox.__watchMvCore.openExternal('https://example.com/v');
+    assert.equal(JSON.stringify(popup), JSON.stringify(['https://example.com/v']));
+  }
+});
+
+test('显式清空站点选择后不再回退默认', () => {
+  const vm = require('node:vm');
+  const code = fs.readFileSync(path.join(__dirname, '..', 'static', 'js', 'app.js'), 'utf8');
+  const sandbox = {
+    console, setTimeout, clearTimeout, Promise, Error, String, Number, Array, Object, JSON, Date, Boolean,
+    encodeURIComponent, localStorage: { getItem: () => JSON.stringify({ sites: [] }), setItem() {} },
+    document: { readyState: 'loading', addEventListener() {}, getElementById: () => null, querySelectorAll: () => [] },
+    open() {},
+  };
+  sandbox.window = sandbox; sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(code, sandbox);
+  assert.equal(JSON.stringify(sandbox.__watchMvCore.loadCfg().sites), JSON.stringify([]));
+});
