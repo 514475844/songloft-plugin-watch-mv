@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/songloft-org/plugin-toolchain/main/schemas/plugin.schema.json",
   "name": "观看 MV",
-  "version": "2026.12.08.2",
+  "version": "2026.12.08.3",
   "description": "曲库视频一键全屏播放，自动跟随当前歌曲；曲库没有画面时按歌名到主流视频站搜索。",
   "author": "514475844",
   "homepage": "https://github.com/514475844/songloft-plugin-watch-mv",
@@ -19,7 +19,7 @@
     "static/"
   ],
   "updateUrl": "https://raw.githubusercontent.com/songloft-plugin-watch-mv/main/plugin.json",
-  "download_url": "https://github.com/514475844/songloft-plugin-watch-mv/releases/download/v2026.12.08.1/v2026.12.08.2/watch-mv.jsplugin.zip",
+  "download_url": "https://github.com/514475844/songloft-plugin-watch-mv/releases/download/v2026.12.08.1/v2026.12.08.2/v2026.12.08.3/watch-mv.jsplugin.zip",
   "entryHash": "a7d72fe4ebe3d28374dedea9f2e1f0a4544dec0c8aa61ae342a6bc6f0e73395b",
-  "zipHash": "d02422c6d5c7c54814a02c28507848ddb0bd470b2e243bb2a192b0c2b9556905"
+  "zipHash": "17f3282b1f3d3fc46c3aec26dc14d2205409aca3892ff277b7a12a79065a324b"
 }

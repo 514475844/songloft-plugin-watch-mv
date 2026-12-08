@@ -51,3 +51,10 @@ button.item, .item { text-align: left; white-space: nowrap; overflow: hidden; te
 button.item:hover { border-color: var(--pri); color: var(--pri); }
 .item.disabled { color: var(--sub); opacity: .7; }
 .note { margin-top: 12px; color: var(--warn); font-size: 12.5px; }
+
+/* ---------- 宽屏自适应（桌面端） ---------- */
+@media (min-width: 900px) {
+  main { max-width: 1080px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .list { max-height: 420px; }
+}

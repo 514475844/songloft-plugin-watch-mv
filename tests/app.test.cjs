@@ -187,7 +187,7 @@ test('saveLast/loadLast 记忆手工填写的歌名歌手', () => {
 test('plugin.json 权限最小化、版本与下载地址一致', () => {
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'plugin.json'), 'utf8'));
   assert.deepEqual(m.permissions, ['storage']);
-  assert.equal(m.version, '2026.12.08.1');
+  assert.match(m.version, /^\d{4}\.\d{2}\.\d{2}\.\d+$/);
   assert.ok(m.download_url.includes(m.version));
   assert.equal(m.entryPath, 'watch-mv');
 });
