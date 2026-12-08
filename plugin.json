@@ -18,7 +18,7 @@
   "publicPaths": [
     "static/"
   ],
-  "updateUrl": "https://raw.githubusercontent.com/songloft-plugin-watch-mv/main/plugin.json",
+  "updateUrl": "https://raw.githubusercontent.com/514475844/songloft-plugin-watch-mv/main/plugin.json",
   "download_url": "https://github.com/514475844/songloft-plugin-watch-mv/releases/download/v2026.12.08.3/watch-mv.jsplugin.zip",
   "entryHash": "a7d72fe4ebe3d28374dedea9f2e1f0a4544dec0c8aa61ae342a6bc6f0e73395b",
   "zipHash": "17f3282b1f3d3fc46c3aec26dc14d2205409aca3892ff277b7a12a79065a324b"
