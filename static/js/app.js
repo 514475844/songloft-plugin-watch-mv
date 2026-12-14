@@ -66,9 +66,9 @@
       renderCurrent();
       renderSites();
       return caps;
-    }).catch(function (e) {
+    }).catch(function () {
       caps = {};
-      setState('宿主信息读取失败：' + errMsg(e), 'warn');
+      setState('尚未连接宿主', 'warn');
       return caps;
     });
   }
